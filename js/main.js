@@ -171,6 +171,7 @@
     backdrop.hidden = false;
     requestAnimationFrame(function () { backdrop.classList.add('is-open'); });
     cartEl.classList.add('is-open');
+    cartEl.removeAttribute('inert');
     cartEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (closeBtn) closeBtn.focus();
@@ -180,6 +181,7 @@
     backdrop.classList.remove('is-open');
     cartEl.classList.remove('is-open');
     cartEl.setAttribute('aria-hidden', 'true');
+    cartEl.setAttribute('inert', '');
     document.body.style.overflow = '';
     window.setTimeout(function () { backdrop.hidden = true; }, 260);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
