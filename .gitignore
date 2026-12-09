@@ -1,0 +1,5 @@
+node_modules/
+.lighthouseci/
+assets/img/opt/
+*.log
+.DS_Store
