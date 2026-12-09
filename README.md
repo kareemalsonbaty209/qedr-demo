@@ -8,3 +8,12 @@
 - الصور في `assets/img` صور تجريبية، ورقم التليفون والعنوان placeholders.
 
 الموقع: https://kareemalsonbaty209.github.io/qedr-demo/
+
+## فحص وتطوير
+
+```bash
+npm install     # أول مرة بس
+npm run check   # فحص HTML + CSS + وزن الصور
+```
+
+الفحوصات دي بتشتغل أوتوماتيك على GitHub مع كل رفع. قايمة الأدوات المجانية وحدودها في [docs/FREE-TOOLS.md](docs/FREE-TOOLS.md).
