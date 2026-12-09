@@ -1,0 +1,68 @@
+{
+  "name": "qedr-demo",
+  "private": true,
+  "version": "1.1.0",
+  "description": "موقع مطعم قِدر — عيّنة عمل (HTML/CSS/JS من غير build step)",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "check": "npm run check:html && npm run check:css && npm run check:assets",
+    "check:html": "html-validate index.html",
+    "check:css": "stylelint \"css/*.css\"",
+    "check:assets": "node tools/check-assets.mjs",
+    "check:links": "linkinator http://127.0.0.1:8080 --recurse --skip \"^(?!http://127\\.0\\.0\\.1:8080)\"",
+    "images:optimize": "node tools/optimize-images.mjs",
+    "lighthouse": "lhci autorun",
+    "format": "prettier --write \"tools/**/*.mjs\" \"docs/**/*.md\"",
+    "format:check": "prettier --check \"tools/**/*.mjs\" \"docs/**/*.md\""
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.16.1",
+    "html-validate": "^11.27.0",
+    "linkinator": "^8.1.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "arrowParens": "always"
+  },
+  "stylelint": {
+    "extends": [
+      "stylelint-config-standard"
+    ],
+    "rules": {
+      "custom-property-pattern": null,
+      "selector-class-pattern": null,
+      "no-descending-specificity": null,
+      "declaration-block-no-redundant-longhand-properties": null,
+      "media-feature-range-notation": null,
+      "color-function-notation": null,
+      "color-function-alias-notation": null,
+      "alpha-value-notation": null,
+      "font-family-name-quotes": null,
+      "rule-empty-line-before": null,
+      "at-rule-empty-line-before": null,
+      "declaration-empty-line-before": null,
+      "comment-empty-line-before": null,
+      "shorthand-property-no-redundant-values": null,
+      "value-keyword-case": null,
+      "number-max-precision": null,
+      "function-url-quotes": null,
+      "property-no-vendor-prefix": null
+    }
+  },
+  "htmlvalidate": {
+    "extends": [
+      "html-validate:recommended"
+    ],
+    "rules": {
+      "no-inline-style": "off",
+      "attribute-boolean-style": "off",
+      "tel-non-breaking": "warn"
+    }
+  }
+}
